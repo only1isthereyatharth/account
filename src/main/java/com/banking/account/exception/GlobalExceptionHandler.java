@@ -44,19 +44,6 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(InvalidCredentialsException.class)
-    public ResponseEntity<ApiErrorResponse> handleInvalidCredentials(
-        InvalidCredentialsException exception,
-        HttpServletRequest request
-    ) {
-        return buildErrorResponse(
-            HttpStatus.UNAUTHORIZED,
-            exception.getMessage(),
-            request.getRequestURI(),
-            List.of()
-        );
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleBodyValidation(
         MethodArgumentNotValidException exception,
